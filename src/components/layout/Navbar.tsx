@@ -6,13 +6,11 @@ import { usePathname } from "next/navigation";
 import { NAV_ITEMS } from "@/lib/navigation";
 import { ArchivalEmblem } from "../ui/ArchivalEmblem";
 import { MobileNav } from "./MobileNav";
-import { Menu, Search, X } from "lucide-react";
+import { Menu } from "lucide-react";
 
 export function Navbar() {
   const [isSticky, setIsSticky] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [searchOpen, setSearchOpen] = useState(false);
-  const [searchQuery, setSearchQuery] = useState("");
   const pathname = usePathname();
   const navRef = useRef<HTMLElement>(null);
 
@@ -45,27 +43,27 @@ export function Navbar() {
             : "bg-surface border-b border-border py-3.5"
         }`}
       >
-        <div className="max-w-7xl mx-auto px-4 sm:px-8 flex items-center justify-between gap-4">
+        <div className="max-w-7xl mx-auto px-3 sm:px-8 flex items-center justify-between gap-2 sm:gap-4">
           
           {/* Left Brand Logo & Title */}
           <div
             className={`flex items-center overflow-hidden transition-all duration-500 ease-out ${
               showBrandLogo
-                ? "max-w-[280px] sm:max-w-[340px] opacity-100 translate-x-0 pr-4 border-r border-border/60"
+                ? "max-w-[calc(100%-3.25rem)] sm:max-w-[340px] opacity-100 translate-x-0 pr-2 sm:pr-4 border-r border-border/60"
                 : "max-w-0 opacity-0 -translate-x-6 pointer-events-none pr-0 border-r-0"
             }`}
           >
             <Link
               href="/"
-              className="flex items-center gap-2.5 group whitespace-nowrap py-1"
+              className="flex min-w-0 items-center gap-2 sm:gap-2.5 group whitespace-nowrap py-1"
             >
-              <ArchivalEmblem size={34} />
-              <div className="flex flex-col">
-                <span className="font-serif text-sm sm:text-base font-bold text-accent tracking-wide group-hover:text-accent-gold transition-colors">
-                  DAKSHAK ITIHAS NIDHI
+              <ArchivalEmblem size={30} />
+              <div className="flex min-w-0 flex-col">
+                <span className="font-serif text-xs sm:text-base font-bold text-accent tracking-normal sm:tracking-wide group-hover:text-accent-gold transition-colors">
+                  DARSHAK ITIHAS NIDHI
                 </span>
-                <span className="font-mono text-[9px] uppercase tracking-widest text-text-secondary">
-                  Historical Trust
+                <span className="hidden sm:block font-mono text-[9px] uppercase tracking-widest text-text-secondary">
+                  Foundation for Studies in History
                 </span>
               </div>
             </Link>
@@ -99,21 +97,13 @@ export function Navbar() {
 
           {/* Right Action Icons & Mobile Hamburger */}
           <div className="flex items-center gap-2 sm:gap-3">
-            {/* Search Trigger Button */}
-            <button
-              onClick={() => setSearchOpen(!searchOpen)}
-              aria-label="Search Archives"
-              className="p-2 rounded-full hover:bg-surface border border-transparent hover:border-border text-text-secondary hover:text-accent transition-all duration-200"
-              title="Search Archives & Records"
-            >
-              <Search className="w-4 h-4" />
-            </button>
-
             {/* Mobile Hamburger Toggle */}
             <button
               onClick={() => setMobileMenuOpen(true)}
               aria-label="Open Navigation Menu"
-              className="lg:hidden p-2 rounded-md border border-border bg-surface text-text-primary hover:text-accent hover:border-accent-gold transition-colors"
+              aria-expanded={mobileMenuOpen}
+              aria-controls="mobile-navigation"
+              className="lg:hidden min-h-11 min-w-11 shrink-0 p-2.5 rounded-md border border-border bg-surface text-text-primary hover:text-accent hover:border-accent-gold transition-colors"
             >
               <Menu className="w-5 h-5" />
             </button>
@@ -121,28 +111,6 @@ export function Navbar() {
 
         </div>
 
-        {/* Expandable Quick Archival Search Drawer */}
-        {searchOpen && (
-          <div className="border-t border-border bg-surface px-4 sm:px-8 py-3.5 animate-fadeIn shadow-md">
-            <div className="max-w-3xl mx-auto flex items-center gap-3">
-              <Search className="w-4 h-4 text-accent-gold shrink-0" />
-              <input
-                type="text"
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Search historical records, research areas, or trustees..."
-                className="w-full bg-transparent border-none text-sm text-text-primary placeholder:text-text-secondary/60 focus:outline-none font-sans"
-                autoFocus
-              />
-              <button
-                onClick={() => setSearchOpen(false)}
-                className="p-1 text-text-secondary hover:text-accent"
-              >
-                <X className="w-4 h-4" />
-              </button>
-            </div>
-          </div>
-        )}
       </nav>
 
       {/* Slide-out Mobile Navigation Drawer */}

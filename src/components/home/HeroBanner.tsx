@@ -66,11 +66,11 @@ export function HeroBanner() {
   return (
     <section
       ref={containerRef}
-      className="relative overflow-hidden bg-gradient-to-b from-surface/60 via-canvas to-canvas border-b border-border py-16 sm:py-24"
+      className="relative overflow-hidden bg-gradient-to-b from-surface/60 via-canvas to-canvas border-b border-border py-12 sm:py-24"
     >
       {/* Background Archival Compass / Watermark Silhouette */}
       <div className="absolute inset-0 pointer-events-none flex items-center justify-center opacity-[0.035] dark:opacity-[0.06] select-none">
-        <svg width="700" height="700" viewBox="0 0 100 100" fill="currentColor">
+        <svg width="700" height="700" viewBox="0 0 100 100" fill="currentColor" className="h-auto w-full max-w-[700px]">
           <circle cx="50" cy="50" r="46" stroke="currentColor" strokeWidth="2" fill="none" />
           <path d="M50 4 L50 96 M4 50 L96 50 M18 18 L82 82 M18 82 L82 18" stroke="currentColor" strokeWidth="1" />
           <polygon points="50,12 55,45 88,50 55,55 50,88 45,55 12,50 45,45" />
@@ -81,23 +81,23 @@ export function HeroBanner() {
         <div className="text-center max-w-4xl mx-auto">
           
           {/* Institutional Badge */}
-          <div ref={badgeRef} className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-surface border border-border/90 text-xs font-mono text-text-secondary mb-6 shadow-sm">
+          <div ref={badgeRef} className="inline-flex max-w-full flex-wrap items-center justify-center gap-x-2 gap-y-1 px-3 py-2 sm:px-3.5 sm:py-1.5 rounded-full bg-surface border border-border/90 text-[10px] sm:text-xs font-mono text-text-secondary mb-6 shadow-sm text-center">
             <span className="w-2 h-2 rounded-full bg-accent animate-pulse" />
             <span className="tracking-wider uppercase text-accent font-semibold">
-              Archival & Historical Trust
+              Gujarat-based Historical Foundation
             </span>
             <span className="text-border">•</span>
-            <span className="text-text-secondary">Est. 2014</span>
+            <span className="text-text-secondary">A Foundation for Studies in History</span>
           </div>
 
           {/* Majestic Hero Headline */}
           <h1
             ref={titleRef}
-            className="font-serif text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold tracking-tight text-text-primary leading-[1.12]"
+            className="font-serif text-3xl min-[380px]:text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold tracking-tight text-text-primary leading-tight sm:leading-[1.12]"
           >
-            Preserving History. <br />
-            <span className="text-accent italic font-normal">Encouraging Research.</span> <br />
-            Building Historical Consciousness.
+            Studying Gujarat’s History. <br className="hidden sm:block" />
+            <span className="text-accent italic font-normal">Understanding the Sea.</span> <br className="hidden sm:block" />
+            Sharing Historical Knowledge.
           </h1>
 
           {/* Filigree ornamental divider */}
@@ -112,17 +112,17 @@ export function HeroBanner() {
             ref={descRef}
             className="font-sans text-base sm:text-lg md:text-xl text-text-secondary max-w-2xl mx-auto leading-relaxed"
           >
-            Positioning DIN as a credible, authoritative repository of Indian historical scholarship, maritime heritage, and open academic dialogue.
+            Darshak Itihas Nidhi is a Gujarat-based, not-for-profit foundation concerned with historical research, maritime heritage and the public understanding of history.
           </p>
 
           {/* Primary Action Buttons */}
           <div
             ref={buttonsRef}
-            className="flex flex-wrap items-center justify-center gap-4 mt-8"
+            className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 sm:gap-4 mt-7 sm:mt-8"
           >
             <Link
               href="/what-we-do"
-              className="inline-flex items-center gap-2 px-7 py-3.5 rounded-md bg-accent text-white font-serif text-sm tracking-institutional font-semibold shadow-parchment-lg hover:bg-accent/90 hover:shadow-gold transition-all duration-300 transform hover:-translate-y-0.5"
+              className="inline-flex w-full sm:w-auto min-h-12 items-center justify-center gap-2 px-5 sm:px-7 py-3.5 rounded-md bg-accent text-white font-serif text-xs sm:text-sm tracking-institutional font-semibold shadow-parchment-lg hover:bg-accent/90 hover:shadow-gold transition-all duration-300 transform hover:-translate-y-0.5"
             >
               <span>EXPLORE OUR WORK</span>
               <ArrowRight className="w-4 h-4" />
@@ -130,7 +130,7 @@ export function HeroBanner() {
 
             <Link
               href="/history"
-              className="inline-flex items-center gap-2 px-7 py-3.5 rounded-md bg-surface border border-border text-text-primary font-serif text-sm tracking-institutional font-semibold hover:bg-surface/80 hover:border-accent-gold transition-all duration-300 transform hover:-translate-y-0.5"
+              className="inline-flex w-full sm:w-auto min-h-12 items-center justify-center gap-2 px-5 sm:px-7 py-3.5 rounded-md bg-surface border border-border text-text-primary font-serif text-xs sm:text-sm tracking-institutional font-semibold hover:bg-surface/80 hover:border-accent-gold transition-all duration-300 transform hover:-translate-y-0.5"
             >
               <Compass className="w-4 h-4 text-accent-gold" />
               <span>OUR HISTORY & VISION</span>
@@ -140,7 +140,7 @@ export function HeroBanner() {
           {/* 4 Pillars Highlight Strip */}
           <div
             ref={cardsRef}
-            className="grid grid-cols-2 md:grid-cols-4 gap-4 mt-16 text-left"
+            className="grid grid-cols-1 min-[480px]:grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4 mt-10 sm:mt-16 text-left"
           >
             <div className="p-4 rounded-lg bg-surface/70 border border-border hover:border-accent-gold/60 transition-colors shadow-sm">
               <div className="w-8 h-8 rounded bg-canvas flex items-center justify-center text-accent mb-2.5">

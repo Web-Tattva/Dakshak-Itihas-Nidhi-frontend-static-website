@@ -1,138 +1,58 @@
 "use client";
 
-import React, { useEffect, useRef } from "react";
+import React from "react";
 import { SectionHeader } from "../ui/SectionHeader";
-import { gsap, ScrollTrigger } from "@/lib/gsap";
 import { Landmark, BookOpen, Users, Globe } from "lucide-react";
 
-interface StatItem {
-  icon: React.ReactNode;
-  numericTarget: number;
-  suffix: string;
-  label: string;
-  description: string;
-}
-
-const STATS: StatItem[] = [
+const PRINCIPLES = [
   {
     icon: <Landmark className="w-5 h-5" />,
-    numericTarget: 12,
-    suffix: "+",
-    label: "Years of Archival Leadership",
-    description: "Continuous historical research & manuscript preservation since 2014",
-  },
-  {
-    icon: <BookOpen className="w-5 h-5" />,
-    numericTarget: 45,
-    suffix: "+",
-    label: "Scholarly Publications",
-    description: "Monographs, translated source papers & conference volumes",
-  },
-  {
-    icon: <Users className="w-5 h-5" />,
-    numericTarget: 350,
-    suffix: "+",
-    label: "Historians & Fellows",
-    description: "Active network of university scholars and researchers supported",
+    label: "Gujarat’s Historical Setting",
+    description: "Study Gujarat in relation to its region, society and historical environment.",
   },
   {
     icon: <Globe className="w-5 h-5" />,
-    numericTarget: 80,
-    suffix: "+",
-    label: "Conferences & Symposia",
-    description: "National & international historical dialogues held",
+    label: "Maritime and Indian Ocean Context",
+    description: "Understand Gujarat through trade, ports, navigation and overseas cultural exchange.",
+  },
+  {
+    icon: <BookOpen className="w-5 h-5" />,
+    label: "Primary Historical Knowledge",
+    description: "Bring historical documents and scholarly research into considered academic discussion.",
+  },
+  {
+    icon: <Users className="w-5 h-5" />,
+    label: "Public Understanding",
+    description: "Create wider access to historical knowledge through publications and programmes.",
   },
 ];
 
 export function DinAtAGlance() {
-  const sectionRef = useRef<HTMLElement>(null);
-  const counterRefs = useRef<(HTMLSpanElement | null)[]>([]);
-
-  useEffect(() => {
-    const ctx = gsap.context(() => {
-      // Create ScrollTrigger counter animation
-      ScrollTrigger.create({
-        trigger: sectionRef.current,
-        start: "top 80%",
-        onEnter: () => {
-          STATS.forEach((stat, index) => {
-            const el = counterRefs.current[index];
-            if (el) {
-              const counterObj = { val: 0 };
-              gsap.to(counterObj, {
-                val: stat.numericTarget,
-                duration: 2,
-                ease: "power2.out",
-                onUpdate: () => {
-                  el.innerText = Math.floor(counterObj.val).toString();
-                },
-              });
-            }
-          });
-        },
-        once: true,
-      });
-
-      // Subtle card entrance animation
-      gsap.from(".stat-card", {
-        scrollTrigger: {
-          trigger: sectionRef.current,
-          start: "top 80%",
-        },
-        opacity: 0,
-        y: 25,
-        stagger: 0.12,
-        duration: 0.8,
-        ease: "power2.out",
-      });
-    }, sectionRef);
-
-    return () => ctx.revert();
-  }, []);
-
   return (
-    <section
-      ref={sectionRef}
-      className="py-18 bg-surface/50 border-b border-border transition-colors duration-300 relative"
-    >
+    <section className="py-12 sm:py-18 bg-surface/50 border-b border-border transition-colors duration-300 relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-8">
         <SectionHeader
-          category="Institutional Metrics"
-          title="DIN at a Glance"
-          subtitle="Quantifying our ongoing scholarly contributions to Indian historical inquiry, manuscript preservation, and academic dissemination."
+          category="Institutional Approach"
+          title="How DIN Understands History"
+          subtitle="The Foundation approaches history as an interconnected study of place, society, culture and ideas."
         />
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          {STATS.map((stat, index) => (
+        <div className="grid grid-cols-1 min-[480px]:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+          {PRINCIPLES.map((item) => (
             <div
-              key={stat.label}
-              className="stat-card p-6 rounded-lg bg-canvas border border-border text-center flex flex-col items-center justify-between hover:border-accent-gold transition-all duration-300 shadow-sm hover:shadow-parchment group"
+              key={item.label}
+              className="p-6 rounded-lg bg-canvas border border-border text-center flex flex-col items-center justify-between hover:border-accent-gold transition-all duration-300 shadow-sm group"
             >
-              <div className="w-10 h-10 rounded-full bg-surface border border-border flex items-center justify-center text-accent group-hover:text-accent-gold group-hover:border-accent-gold transition-colors mb-4">
-                {stat.icon}
+              <div className="w-10 h-10 rounded-full bg-surface border border-border flex items-center justify-center text-accent group-hover:text-accent-gold transition-colors mb-4">
+                {item.icon}
               </div>
-
-              <div className="flex items-baseline justify-center font-serif text-3xl sm:text-4xl font-bold text-accent mb-1 tracking-tight">
-                <span
-                  ref={(el) => {
-                    counterRefs.current[index] = el;
-                  }}
-                >
-                  {stat.numericTarget}
-                </span>
-                <span className="text-accent-gold ml-0.5">{stat.suffix}</span>
-              </div>
-
               <h4 className="font-serif text-sm font-bold text-text-primary mb-2">
-                {stat.label}
+                {item.label}
               </h4>
-
               <p className="text-xs text-text-secondary leading-relaxed">
-                {stat.description}
+                {item.description}
               </p>
-
-              {/* Fine hairline accent */}
-              <div className="w-12 h-[1px] bg-border group-hover:bg-accent-gold/60 mt-4 transition-colors" />
+              <div className="w-12 h-px bg-border group-hover:bg-accent-gold/60 mt-4 transition-colors" />
             </div>
           ))}
         </div>

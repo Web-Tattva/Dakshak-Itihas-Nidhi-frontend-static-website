@@ -15,7 +15,7 @@ export function Masthead() {
   return (
     <header className="relative w-full bg-canvas border-b border-border/70 transition-colors duration-300">
       {/* Archival Masthead Centerpiece */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-8 py-8 md:py-10">
+      <div className="max-w-7xl mx-auto px-4 sm:px-8 py-6 sm:py-8 md:py-10">
         <div className="flex flex-col items-center justify-center text-center">
           
           {/* Central Title & Emblem */}
@@ -27,8 +27,8 @@ export function Masthead() {
               <ArchivalEmblem size={64} />
             </div>
 
-            <h1 className="font-serif text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight text-accent transition-colors duration-300 leading-tight">
-              DAKSHAK ITIHAS NIDHI
+            <h1 className="font-serif text-2xl min-[380px]:text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight text-accent transition-colors duration-300 leading-tight">
+              DARSHAK ITIHAS NIDHI
             </h1>
 
             {/* Decorative filigree flourish line */}

@@ -87,10 +87,10 @@ export function ArchivalEmblem({ className = "", size = 48, showText = false }: 
       {showText && (
         <div className="flex flex-col text-left">
           <span className="font-serif tracking-institutional text-sm font-bold text-text-primary leading-tight">
-            DAKSHAK ITIHAS NIDHI
+            DARSHAK ITIHAS NIDHI
           </span>
           <span className="font-mono text-[10px] tracking-widest text-text-secondary uppercase">
-            Historical Research Trust
+            Foundation for Studies in History
           </span>
         </div>
       )}

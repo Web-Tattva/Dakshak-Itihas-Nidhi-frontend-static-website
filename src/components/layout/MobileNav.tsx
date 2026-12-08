@@ -16,22 +16,41 @@ interface MobileNavProps {
 export function MobileNav({ isOpen, onClose, activePath }: MobileNavProps) {
   // Prevent body scroll when drawer is open
   useEffect(() => {
+    const previousOverflow = document.body.style.overflow;
+
     if (isOpen) {
       document.body.style.overflow = "hidden";
-    } else {
-      document.body.style.overflow = "unset";
     }
     return () => {
-      document.body.style.overflow = "unset";
+      document.body.style.overflow = previousOverflow;
     };
   }, [isOpen]);
+
+  useEffect(() => {
+    if (!isOpen) return;
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") onClose();
+    };
+
+    document.addEventListener("keydown", handleKeyDown);
+    return () => document.removeEventListener("keydown", handleKeyDown);
+  }, [isOpen, onClose]);
 
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-50 lg:hidden flex justify-end animate-fadeIn">
+    <div
+      id="mobile-navigation"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Site navigation"
+      className="fixed inset-0 z-50 lg:hidden flex justify-end animate-fadeIn"
+    >
       {/* Backdrop */}
-      <div
+      <button
+        type="button"
+        aria-label="Close navigation menu"
         className="fixed inset-0 bg-black/60 backdrop-blur-sm transition-opacity"
         onClick={onClose}
       />
@@ -40,12 +59,12 @@ export function MobileNav({ isOpen, onClose, activePath }: MobileNavProps) {
       <div className="relative w-full max-w-sm bg-canvas border-l border-border h-full flex flex-col justify-between shadow-2xl z-10 overflow-y-auto">
         
         {/* Drawer Header */}
-        <div className="p-6 border-b border-border/80 bg-surface/50 flex items-center justify-between">
-          <div className="flex items-center gap-3">
+        <div className="p-4 sm:p-6 border-b border-border/80 bg-surface/50 flex items-center justify-between gap-3">
+          <div className="flex min-w-0 items-center gap-3">
             <ArchivalEmblem size={38} />
-            <div>
-              <h3 className="font-serif text-sm font-bold text-accent tracking-wide">
-                DAKSHAK ITIHAS NIDHI
+            <div className="min-w-0">
+              <h3 className="font-serif text-xs sm:text-sm font-bold text-accent tracking-normal sm:tracking-wide">
+                DARSHAK ITIHAS NIDHI
               </h3>
               <p className="font-mono text-[9px] uppercase tracking-wider text-text-secondary">
                 Navigation Directory
@@ -91,7 +110,7 @@ export function MobileNav({ isOpen, onClose, activePath }: MobileNavProps) {
         </div>
 
         {/* Drawer Footer & Theme Switcher */}
-        <div className="p-6 border-t border-border/80 bg-surface/40 space-y-4">
+        <div className="p-4 sm:p-6 border-t border-border/80 bg-surface/40 space-y-4">
           <div>
             <div className="text-xs font-mono tracking-widest text-text-secondary uppercase mb-2">
               Color Palette

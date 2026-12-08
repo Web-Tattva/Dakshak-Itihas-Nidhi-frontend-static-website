@@ -25,11 +25,11 @@ export function SectionHeader({
       : "text-left items-start";
 
   return (
-    <div className={`flex flex-col ${alignmentClass} mb-12 sm:mb-16 ${className}`}>
+    <div className={`flex flex-col ${alignmentClass} mb-8 sm:mb-12 lg:mb-16 ${className}`}>
       {category && (
         <div className="inline-flex items-center gap-2 mb-2.5">
           <span className="w-1.5 h-1.5 rounded-full bg-accent-gold" />
-          <span className="font-mono text-xs uppercase tracking-archival text-accent font-semibold">
+          <span className="font-mono text-[10px] sm:text-xs uppercase tracking-[0.12em] sm:tracking-archival text-accent font-semibold">
             {category}
           </span>
           <span className="w-1.5 h-1.5 rounded-full bg-accent-gold" />

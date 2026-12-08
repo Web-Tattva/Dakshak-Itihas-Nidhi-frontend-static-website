@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import { ThemeProvider } from "@/context/ThemeContext";
 import { Masthead } from "@/components/layout/Masthead";
@@ -6,21 +6,29 @@ import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 
 export const metadata: Metadata = {
-  title: "Dakshak Itihas Nidhi | Historical & Archival Research Institution",
+  title: "Darshak Itihas Nidhi | A Foundation for Studies in History",
   description:
-    "Dakshak Itihas Nidhi is a premier historical and research institution dedicated to preserving history, encouraging scholarly inquiry, and building historical consciousness.",
+    "Darshak Itihas Nidhi is a Gujarat-based, not-for-profit foundation for studies in history, with particular focus on Gujarat's maritime and port history.",
   keywords: [
-    "Dakshak Itihas Nidhi",
+    "Darshak Itihas Nidhi",
     "DIN",
     "Historical Research",
     "Indian History",
     "Maritime Research",
-    "Archival Preservation",
+    "Gujarat History",
+    "Maritime Heritage",
+    "Port Towns",
+    "Archival Studies",
     "Historical Manuscripts",
     "E-Books",
     "Academic Conferences",
   ],
-  authors: [{ name: "Dakshak Itihas Nidhi" }],
+  authors: [{ name: "Darshak Itihas Nidhi" }],
+};
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
 };
 
 export default function RootLayout({

@@ -17,59 +17,59 @@ const AREAS = [
     icon: <FileSearch className="w-6 h-6" />,
     title: "Research & Documentation",
     description:
-      "Supporting original scholarly study, multi-archive documentation, and nuanced historical interpretation across regional and maritime histories.",
+      "Studying Gujarat’s maritime and port history, trade networks, urban development and wider Indian Ocean connections.",
     href: "/what-we-do#research",
-    metric: "240+ Archival Records Processed",
+    metric: "Historical research",
   },
   {
     icon: <BookMarked className="w-6 h-6" />,
     title: "Historical Publications",
     description:
-      "Publishing rigorously peer-reviewed monographs, translated source texts, and edited volumes to make specialized scholarship widely accessible.",
+      "Publishing and presenting historically significant work, including selected papers and proceedings from academic symposia.",
     href: "/what-we-do#publications",
-    metric: "45+ Published Monographs",
+    metric: "Publications",
   },
   {
     icon: <Presentation className="w-6 h-6" />,
     title: "Academic Programmes & Colloquia",
     description:
-      "Bringing together leading historians, international scholars, and emerging researchers for interdisciplinary symposia and academic exchange.",
+      "Bringing together historians and scholars across disciplines to examine Gujarat’s history and maritime relationships.",
     href: "/what-we-do#conferences",
-    metric: "80+ Symposia & Conferences",
+    metric: "Academic programmes",
   },
   {
     icon: <Archive className="w-6 h-6" />,
     title: "Archives / Preservation",
     description:
-      "Preserving fragile historical records, cartographic charts, manuscripts, rare photographs, and oral histories for future generations.",
+      "Recording and interpreting conference, exhibition and publication material while maintaining clear documentary records.",
     href: "/what-we-do#preservation",
-    metric: "12,000+ Scanned Pages",
+    metric: "Documentation",
   },
   {
     icon: <GraduationCap className="w-6 h-6" />,
     title: "Education & Outreach",
     description:
-      "Cultivating historical awareness and critical historiography among university students, educators, and the broader public.",
+      "Encouraging wider understanding of Gujarat’s history through public-facing knowledge, exhibitions and educational engagement.",
     href: "/what-we-do#outreach",
-    metric: "1,500+ Students & Fellows",
+    metric: "Public learning",
   },
 ];
 
 export function AreasOfWork() {
   return (
-    <section className="py-20 bg-canvas border-b border-border transition-colors duration-300">
+    <section className="py-12 sm:py-20 bg-canvas border-b border-border transition-colors duration-300">
       <div className="max-w-7xl mx-auto px-4 sm:px-8">
         <SectionHeader
           category="Scholarly Mandate"
           title="Our Areas of Work"
-          subtitle="Dakshak Itihas Nidhi advances historical understanding through five integrated pillars of institutional research, conservation, and scholarly dissemination."
+          subtitle="DIN brings historical research, documentation, publication and public learning together through connected academic activities."
         />
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {AREAS.map((area, index) => (
             <div
               key={area.title}
-              className={`group p-6 rounded-lg bg-surface border border-border hover:border-accent-gold transition-all duration-300 shadow-sm hover:shadow-parchment flex flex-col justify-between ${
+              className={`group p-5 sm:p-6 rounded-lg bg-surface border border-border hover:border-accent-gold transition-all duration-300 shadow-sm hover:shadow-parchment flex flex-col justify-between ${
                 index === 4 ? "md:col-span-2 lg:col-span-1" : ""
               }`}
             >

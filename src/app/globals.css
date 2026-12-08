@@ -64,6 +64,15 @@ body {
   overflow-x: hidden;
 }
 
+html {
+  scroll-padding-top: 5rem;
+}
+
+a,
+button {
+  -webkit-tap-highlight-color: transparent;
+}
+
 /* Typography styles */
 h1, h2, h3, h4, h5, h6 {
   font-family: var(--font-cinzel), 'Playfair Display', Georgia, serif;

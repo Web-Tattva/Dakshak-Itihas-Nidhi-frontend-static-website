@@ -6,21 +6,22 @@ export interface NavItem {
 
 export const NAV_ITEMS: NavItem[] = [
   { label: "HOME", href: "/" },
-  { label: "HISTORY", href: "/history", description: "The Beginning, Vision & Archival Journey" },
-  { label: "WHAT WE DO", href: "/what-we-do", description: "Research, Preservation & Academic Outreach" },
-  { label: "TRUSTEES", href: "/trustees", description: "Board of Trustees & Institutional Leadership" },
-  { label: "CONTACT US", href: "/contact", description: "Registered Office, Enquiries & Collaboration" },
+  { label: "HISTORY", href: "/history", description: "Founding inspiration and institutional purpose" },
+  { label: "WHAT WE DO", href: "/what-we-do", description: "Research, documentation and programmes" },
+  { label: "TRUSTEES", href: "/trustees", description: "Institutional governance and leadership" },
+  { label: "CONTACT US", href: "/contact", description: "Institutional and programme enquiries" },
 ];
 
 export const INSTITUTION_INFO = {
-  name: "Dakshak Itihas Nidhi",
+  name: "Darshak Itihas Nidhi",
   acronym: "DIN",
-  tagline: "Preserving History. Encouraging Research. Building Historical Consciousness.",
-  established: "Est. 2014",
-  subtitle: "Historical and Archival Research Institution",
-  regNo: "Reg. No. E-32948 / Scholarly Trust",
-  address: "Heritage Research Wing, Fort Campus, Mumbai, Maharashtra 400001",
-  email: "directorate@dakshakitihasnidhi.org",
-  phone: "+91 (022) 2284-5900",
-  hours: "Monday – Friday: 09:30 AM – 05:30 PM IST",
+  tagline: "A Foundation for Studies in History",
+  established: "Institutional record pending verification",
+  subtitle: "Historical Research and Public Knowledge",
+  regNo: "Registration details not provided",
+  address: "10, Dhanushya Society, Sama Road, Vadodara 390008, Gujarat, INDIA",
+  email: "dingujaratsea@gmail.com",
+  phone: "+91 (0)265 2791499",
+  fax: "+91 (0)265 278 1060",
+  hours: "By prior appointment",
 };

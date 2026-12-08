@@ -11,16 +11,16 @@ export function Footer() {
   return (
     <footer className="w-full bg-surface border-t border-border transition-colors duration-300 text-text-secondary font-sans mt-auto">
       {/* Top Footer Section with Institutional Branding */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-8 pt-16 pb-12">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 lg:gap-8">
+      <div className="max-w-7xl mx-auto px-4 sm:px-8 pt-10 sm:pt-16 pb-8 sm:pb-12">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-8 sm:gap-10 lg:gap-8">
           
           {/* Column 1 & 2: About DIN Institution */}
           <div className="lg:col-span-2 space-y-4">
             <div className="flex items-center gap-3">
               <ArchivalEmblem size={44} />
-              <div>
-                <h3 className="font-serif text-lg font-bold text-accent tracking-wide">
-                  DAKSHAK ITIHAS NIDHI
+              <div className="min-w-0">
+                <h3 className="font-serif text-base sm:text-lg font-bold text-accent tracking-normal sm:tracking-wide">
+                  DARSHAK ITIHAS NIDHI
                 </h3>
                 <p className="font-mono text-[10px] tracking-widest text-text-secondary uppercase">
                   {INSTITUTION_INFO.subtitle}
@@ -29,13 +29,13 @@ export function Footer() {
             </div>
 
             <p className="text-sm leading-relaxed text-text-secondary max-w-md pt-2">
-              Dedicated to preserving historical records, encouraging scholarly inquiry, and fostering deep historical consciousness across India and maritime regions.
+              A Gujarat-based, not-for-profit foundation for studies in history, concerned with maritime heritage, port towns and wider historical understanding.
             </p>
 
             <div className="pt-2 text-xs font-mono space-y-1 text-text-secondary/90">
-              <div><span className="text-accent-gold">STATUS:</span> Non-profit Scholarly Research Trust</div>
-              <div><span className="text-accent-gold">REGISTRATION:</span> {INSTITUTION_INFO.regNo}</div>
-              <div><span className="text-accent-gold">CATALOGUE:</span> Open Scholarly Access (CC BY-NC-ND)</div>
+              <div><span className="text-accent-gold">STATUS:</span> Not-for-profit organisation</div>
+              <div><span className="text-accent-gold">REGISTRATION:</span> Details pending verification</div>
+              <div><span className="text-accent-gold">FOCUS:</span> Gujarat and Indian Ocean history</div>
             </div>
           </div>
 
@@ -72,26 +72,26 @@ export function Footer() {
                 </Link>
               </li>
               <li>
-                <Link href="/what-we-do#preservation" className="hover:text-accent flex items-center justify-between group">
-                  <span>Manuscript Preservation</span>
+                <Link href="/what-we-do#documentation" className="hover:text-accent flex items-center justify-between group">
+                  <span>Documentation & Archives</span>
                   <ArrowUpRight className="w-3.5 h-3.5 opacity-60 group-hover:opacity-100 transition-opacity" />
                 </Link>
               </li>
               <li>
                 <Link href="/history" className="hover:text-accent flex items-center justify-between group">
-                  <span>Institutional Legacy</span>
+                  <span>Founding History</span>
                   <ArrowUpRight className="w-3.5 h-3.5 opacity-60 group-hover:opacity-100 transition-opacity" />
                 </Link>
               </li>
               <li>
                 <Link href="/trustees" className="hover:text-accent flex items-center justify-between group">
-                  <span>Board of Trustees</span>
+                  <span>Institutional Governance</span>
                   <ArrowUpRight className="w-3.5 h-3.5 opacity-60 group-hover:opacity-100 transition-opacity" />
                 </Link>
               </li>
               <li>
                 <Link href="/contact" className="hover:text-accent flex items-center justify-between group">
-                  <span>Scholarly Grants & Inquiries</span>
+                  <span>Contact & Academic Enquiries</span>
                   <ArrowUpRight className="w-3.5 h-3.5 opacity-60 group-hover:opacity-100 transition-opacity" />
                 </Link>
               </li>
@@ -128,7 +128,7 @@ export function Footer() {
         </div>
 
         {/* Middle Bar: Theme Switcher Selector */}
-        <div className="mt-12 pt-6 border-t border-border flex flex-col md:flex-row items-center justify-between gap-4 bg-canvas/40 p-4 rounded-lg border">
+        <div className="mt-8 sm:mt-12 pt-5 sm:pt-6 border-t border-border flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4 bg-canvas/40 p-4 rounded-lg border">
           <div className="flex items-center gap-2.5">
             <Palette className="w-4 h-4 text-accent-gold" />
             <div className="text-xs">
@@ -145,7 +145,7 @@ export function Footer() {
       <div className="border-t border-border/70 bg-canvas/70 py-6 px-4 sm:px-8 text-xs text-text-secondary">
         <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left">
           <div>
-            © 2026 <span className="font-serif font-bold text-text-primary">Dakshak Itihas Nidhi</span>. All rights reserved. Registered Archival Trust.
+            © 2026 <span className="font-serif font-bold text-text-primary">Darshak Itihas Nidhi</span>. All rights reserved.
           </div>
           <div className="flex items-center gap-4 text-xs font-mono text-text-secondary/80">
             <span>Scholarship • Preservation • Integrity</span>

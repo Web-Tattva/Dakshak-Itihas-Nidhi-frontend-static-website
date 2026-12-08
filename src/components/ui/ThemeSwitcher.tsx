@@ -53,15 +53,15 @@ export function ThemeSwitcher({ className = "", variant = "pills" }: ThemeSwitch
   const { theme, setTheme } = useTheme();
 
   return (
-    <div className={`flex flex-col sm:flex-row items-start sm:items-center gap-2 ${className}`}>
-      <div className="inline-flex p-1 rounded-lg bg-surface border border-border/80 shadow-inner">
+    <div className={`flex w-full min-w-0 flex-col sm:flex-row items-start sm:items-center gap-2 ${className}`}>
+      <div className="inline-flex max-w-full flex-wrap p-1 rounded-lg bg-surface border border-border/80 shadow-inner">
         {THEMES.map((t) => {
           const isActive = theme === t.id;
           return (
             <button
               key={t.id}
               onClick={() => setTheme(t.id)}
-              className={`relative flex items-center gap-2 px-3 py-1.5 rounded-md text-xs font-medium font-sans transition-all duration-300 ${
+              className={`relative flex items-center gap-1.5 sm:gap-2 px-2 sm:px-3 py-1.5 rounded-md text-xs font-medium font-sans transition-all duration-300 ${
                 isActive
                   ? "bg-canvas text-accent shadow-sm border border-border font-semibold"
                   : "text-text-secondary hover:text-text-primary hover:bg-canvas/40"
